@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pull Request #1: Hire Mahmoud Hosny</title>
+<meta name="description" content="Mahmoud Hosny, full-stack developer (React / Next.js + ASP.NET Core). A pull request instead of a portfolio.">
+<meta name="theme-color" content="#0d1117">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Cpath d='M11 9v9a4 4 0 0 0 4 4h6' stroke='%233fb950' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='11' cy='8' r='2.6' fill='%233fb950'/%3E%3Ccircle cx='22' cy='22' r='2.6' fill='%233fb950'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0d1117; --bg2:#10151c; --panel:#161b22; --panel2:#1c2229;
+  --line:#30363d; --line2:#21262d;
+  --fg:#e6edf3; --muted:#9198a1; --dim:#6e7681;
+  --green:#3fb950; --green-dim:#1f6f36; --red:#f85149; --blue:#58a6ff; --amber:#d29922; --purple:#bc8cff;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font:16px/1.6 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 420px at 50% -160px,rgba(63,185,80,.09),transparent 70%);
+  background-repeat:no-repeat;
+}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+code,.mono{font-family:var(--mono);font-size:.86em}
+.wrap{max-width:940px;margin:0 auto;padding:0 18px 72px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:60;background:var(--panel);padding:8px 12px;border-radius:8px;border:1px solid var(--line)}
+.muted{color:var(--muted)}
+.dim{color:var(--dim)}
+h1,h2,h3{line-height:1.25;margin:0}
+h2{font-size:1.05rem;letter-spacing:.01em}
+section{margin:34px 0 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+
+/* ---------- header ---------- */
+header.pr{padding-top:26px}
+.crumbs{font-family:var(--mono);font-size:.78rem;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.crumbs .sep{color:var(--dim)}
+.pr-title{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin:10px 0 0;font-size:clamp(1.45rem,5vw,2.05rem);font-weight:650;letter-spacing:-.015em}
+.pr-title .num{color:var(--dim);font-weight:400}
+.state{font-family:var(--mono);font-size:.72rem;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--green);color:#04160a;white-space:nowrap;margin-top:.42em}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 0;font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:var(--bg2)}
+.badge.ok{border-color:var(--green-dim);color:var(--green)}
+.badge .add{color:var(--green)}.badge .del{color:var(--red)}
+.intro{margin:18px 0 0;max-width:64ch;color:#c9d1d9;font-size:1.02rem}
+.intro strong{color:#fff;font-weight:600}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 .86rem/1 var(--sans);padding:11px 15px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);cursor:pointer;transition:transform .12s ease,border-color .12s ease,background .12s ease}
+.btn:hover{text-decoration:none;border-color:#484f58;background:#222a33}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:#238636;border-color:#2ea043;color:#fff}
+.btn.primary:hover{background:#2ea043;border-color:#3fb950}
+.btn.ghost{background:transparent}
+.btn kbd{font-family:var(--mono);font-size:.7rem;padding:2px 5px;border:1px solid #484f58;border-radius:4px;color:var(--muted)}
+
+/* ---------- tabs ---------- */
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:4px;overflow-x:auto;margin:26px -18px 0;padding:8px 18px;background:rgba(13,17,23,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{font-family:var(--mono);font-size:.76rem;color:var(--muted);padding:6px 10px;border-radius:7px;white-space:nowrap}
+.tabs a:hover{color:var(--fg);background:var(--panel);text-decoration:none}
+.tabs a.on{color:var(--fg);background:var(--panel2);box-shadow:inset 0 -2px 0 var(--amber)}
+
+/* ---------- commits ---------- */
+.sec-head{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line2)}
+.sec-head .count{font-family:var(--mono);font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.commits{list-style:none;margin:0;padding:0}
+.commit{position:relative;padding:0 0 22px 30px;border-left:2px solid var(--line2);margin-left:9px}
+.commit:last-child{border-left-color:transparent;padding-bottom:4px}
+.commit::before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--green)}
+.commit.pending::before{border-color:var(--amber);border-style:dashed}
+.commit .msg{font-weight:600;font-size:.98rem;letter-spacing:-.005em}
+.commit .msg .type{font-family:var(--mono);font-size:.76rem;font-weight:600;color:var(--purple);margin-right:6px}
+.commit .where{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap}
+.commit .body{margin:8px 0 0;color:#b6bfc9;font-size:.92rem;max-width:60ch}
+.commit .body ul{margin:6px 0 0;padding-left:18px}
+.commit .body li{margin:2px 0}
+.chip{font-family:var(--mono);font-size:.7rem;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--bg2)}
+
+/* ---------- diff ---------- */
+.diffwrap{margin-top:6px}
+.diff{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:0 0 14px;background:var(--bg2)}
+.diff .filebar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.76rem;color:var(--muted);flex-wrap:wrap}
+.diff .filebar .stat{margin-left:auto;display:flex;gap:6px}
+.diff pre{margin:0;overflow-x:auto;font-family:var(--mono);font-size:.79rem;line-height:1.65}
+.diff .ln{display:block;padding:1px 12px;white-space:pre;min-width:max-content}
+.diff .ln.add{background:rgba(63,185,80,.1);color:#a8e6b5}
+.diff .ln.del{background:rgba(248,81,73,.09);color:#f5b3b0}
+.diff .ln.ctx{color:#9aa4ae}
+.diff .ln .sign{display:inline-block;width:1.1em;color:var(--dim)}
+</style>
+<style>
+/* ---------- files changed ---------- */
+.files{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.files .filehead{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+.files details{border-bottom:1px solid var(--line2)}
+.files details:last-child{border-bottom:0}
+.files summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 14px;font-family:var(--mono);font-size:.83rem;flex-wrap:wrap}
+.files summary::-webkit-details-marker{display:none}
+.files summary:hover{background:var(--panel2)}
+.files summary .caret{color:var(--dim);transition:transform .15s ease;display:inline-block}
+.files details[open] summary .caret{transform:rotate(90deg)}
+.files summary .fname{color:var(--fg)}
+.files summary .fstat{margin-left:auto;font-size:.75rem;color:var(--dim);display:flex;gap:7px}
+.files summary .fstat .add{color:var(--green)}
+.files summary .fstat .del{color:var(--red)}
+.files .fbody{padding:2px 16px 16px 34px;color:#b6bfc9;font-size:.93rem}
+.files .fbody p{margin:8px 0}
+.files .fbody .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
+.files .fbody a.live{font-family:var(--mono);font-size:.8rem}
+.files .fbody a.live::after{content:" ↗";color:var(--dim)}
+
+/* ---------- review ---------- */
+.thread{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line2)}
+.thread:last-child{border-bottom:0}
+.avatar{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 .74rem/1 var(--mono);background:#2b333d;color:#c9d1d9;border:1px solid var(--line)}
+.avatar.me{background:#12351f;color:#7ee2a0;border-color:var(--green-dim)}
+.thread .bubble{flex:1;min-width:0}
+.thread .who{font-family:var(--mono);font-size:.76rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.thread .who .name{color:var(--fg);font-weight:600}
+.thread .text{margin:6px 0 0;color:#c9d1d9;font-size:.95rem}
+.thread .quote{margin:8px 0 0;padding:8px 10px;border-left:2px solid var(--line);background:var(--bg2);border-radius:0 6px 6px 0;font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.reply{margin:12px 0 0 0;border-left:2px solid var(--green-dim);padding-left:12px}
+
+/* ---------- honest ---------- */
+.honest{padding:18px 16px}
+.honest h2{margin-bottom:4px}
+.honest .lede{color:var(--muted);font-size:.9rem;margin:6px 0 16px}
+.honest ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.honest li{display:flex;gap:10px;font-size:.94rem;color:#c9d1d9}
+.honest li .mark{font-family:var(--mono);color:var(--amber);flex:0 0 auto}
+.honest li b{color:#fff;font-weight:600}
+
+/* ---------- tests ---------- */
+.tests{padding:16px;margin-top:16px}
+.tests .bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tests .bar h3{font-size:.95rem}
+.tests .bar .mono{color:var(--dim);font-size:.76rem}
+#testOut{margin:12px 0 0;font-family:var(--mono);font-size:.79rem;line-height:1.75;background:#0a0e13;border:1px solid var(--line2);border-radius:8px;padding:12px;min-height:0;max-height:280px;overflow:auto}
+#testOut:empty{display:none}
+#testOut .ok{color:var(--green)}
+#testOut .sum{color:#7ee2a0;font-weight:600}
+#testOut .dim{color:var(--dim)}
+#testOut .fail{color:var(--red)}
+
+/* ---------- footer ---------- */
+footer.approve{margin:44px 0 0;padding:26px 18px;text-align:center;border:1px solid var(--green-dim);border-radius:var(--r);background:linear-gradient(180deg,rgba(35,134,54,.12),rgba(35,134,54,.03))}
+footer.approve p{margin:0 auto;max-width:46ch;color:#c9d1d9}
+footer.approve .big{margin:18px auto 0;font-size:1rem;padding:14px 22px}
+footer.approve .alt{margin:14px 0 0;font-family:var(--mono);font-size:.78rem;color:var(--muted);display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.foot-note{margin:26px 0 0;text-align:center;font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+
+/* ---------- command palette ---------- */
+#palette{position:fixed;inset:0;z-index:50;display:none;background:rgba(1,4,9,.6);backdrop-filter:blur(3px);padding:12vh 14px 14px}
+#palette.open{display:block}
+#palette .box{max-width:520px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#palette input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--fg);font:15px var(--sans);padding:14px 16px;outline:none}
+#palette ul{list-style:none;margin:0;padding:6px;max-height:46vh;overflow:auto}
+#palette li{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;font-size:.9rem;cursor:pointer;color:#c9d1d9}
+#palette li .k{font-family:var(--mono);font-size:.72rem;color:var(--dim);margin-left:auto}
+#palette li[aria-selected="true"]{background:#1f6feb26;color:#fff;outline:1px solid #1f6feb66}
+#palette .hint{padding:8px 12px;border-top:1px solid var(--line2);font-family:var(--mono);font-size:.7rem;color:var(--dim)}
+
+@media (max-width:560px){
+  .wrap{padding:0 14px 60px}
+  .tabs{margin-left:-14px;margin-right:-14px;padding:8px 14px}
+  .commit{padding-left:24px}
+  .files .fbody{padding-left:16px}
+  .thread .avatar{flex-basis:30px;width:30px;height:30px;font-size:.68rem}
+}
+/* ---------- boot ---------- */
+#boot{position:fixed;inset:0;z-index:70;background:#05070a;display:grid;place-items:center;padding:22px;transition:opacity .3s ease,transform .3s ease}
+#boot.done{opacity:0;transform:scale(1.02);pointer-events:none}
+#bootLog{margin:0;font-family:var(--mono);font-size:.78rem;line-height:1.9;color:#7ee2a0;width:100%;max-width:520px;white-space:pre-wrap;word-break:break-word}
+#bootLog .b-line{opacity:0;animation:bIn .18s ease forwards}
+#bootLog .b-dim{color:#6e7681}
+#bootLog .b-cursor{display:inline-block;width:7px;height:13px;background:#7ee2a0;margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes bIn{to{opacity:1}}
+@keyframes blink{50%{opacity:0}}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#files">Skip to projects</a>
+<div class="wrap">
+
+<header class="pr">
+  <div class="crumbs">MahmoudHosni2000 <span class="sep">/</span> career <span class="sep">›</span> pull <span class="sep">#</span>1</div>
+  <h1 class="pr-title">Hire Mahmoud Hosny <span class="num">#1</span> <span class="state">Open</span></h1>
+  <div class="meta">
+    <span class="badge ok">✓ mergeable</span>
+    <span class="badge">base <code>main</code></span>
+    <span class="badge">compare <code>mahmoud/full-stack</code></span>
+    <span class="badge">2+ years production</span>
+    <span class="badge">6 commits</span>
+    <span class="badge">7 files changed</span>
+  </div>
+  <p class="intro">
+    <strong>Full-stack developer</strong>. React, Next.js and TypeScript in front, C# and ASP.NET Core behind.
+    Two years of production work on geospatial platforms, plus live apps in healthcare, e-commerce and GIS.
+    This page is the pull request: the commits are where I've been, the diff is what changed in me, and the
+    review is still open. <span class="muted">Cairo, Egypt · open to relocation and remote.</span>
+  </p>
+  <div class="actions">
+    <a class="btn primary" href="mailto:MahmoudHosni0007@gmail.com?subject=PR%20%231%20%E2%80%94%20approved&amp;body=Hi%20Mahmoud%2C%0D%0A%0D%0AI%20read%20PR%20%231.%20Let%27s%20talk.%0D%0A">Approve &amp; merge</a>
+    <a class="btn" href="https://github.com/MahmoudHosni2000" rel="noopener">GitHub</a>
+    <a class="btn" href="https://linkedin.com/in/mahmoudhosni2000" rel="noopener">LinkedIn</a>
+    <button class="btn ghost" id="paletteBtn" type="button" aria-label="Open command palette">Jump to… <kbd>⌘K</kbd></button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <a href="#commits">Commits</a>
+  <a href="#diff">Diff</a>
+  <a href="#files">Files changed</a>
+  <a href="#review">Review</a>
+  <a href="#tests">Tests</a>
+  <a href="#honest">What I'm not good at yet</a>
+</nav>
+
+<section id="commits" aria-labelledby="commits-h">
+  <div class="sec-head"><h2 id="commits-h">Commits</h2><span class="count">6</span><span class="dim mono" style="margin-left:auto;font-size:.74rem">on <code>mahmoud/full-stack</code></span></div>
+  <ol class="commits">
+    <li class="commit">
+      <div class="msg"><span class="type">feat:</span>start: B.Sc. Computer Science</div>
+      <div class="where"><span>Sep 2019 – Aug 2023</span><span class="chip">Sohag University</span><span class="chip">Very Good · 79.44%</span></div>
+      <div class="body">
+        <ul>
+          <li>Computer science fundamentals that still show up in code review: data structures, OOP, databases.</li>
+          <li>Graduation project: an RFID-based attendance system on Arduino, graded Excellent.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="commit">
+      <div class="msg"><span class="type">feat:</span>learn to build, not just to code</div>
+      <div class="where"><span>Nov 2023 – Apr 2024</span><span class="chip">Sohag University / ITI</span></div>
+      <div class="body">
+        <ul>
+          <li>Frontend and cross-platform mobile development track at ITI.</li>
+          <li>Where "make it work" turned into components, layouts, Git and Figma-to-code.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="commit">
+      <div class="msg"><span class="type">feat:</span>ship production frontend at Edge-Pro</div>
+      <div class="where"><span>Jul 2024 – present</span><span class="chip">Edge-Pro for Information Systems</span><span class="chip">Cairo</span></div>
+      <div class="body">
+        <ul>
+          <li>Reusable React and Next.js components with Tailwind CSS and Material UI, for geospatial web platforms.</li>
+          <li>REST APIs wired into live dashboards with Mapbox and Leaflet: spatial data, state, layout accuracy.</li>
+          <li>Figma designs turned into responsive, pixel-accurate pages alongside senior developers and UI/UX designers.</li>
+          <li>Code reviews, bug fixing and performance tuning.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="commit">
+      <div class="msg"><span class="type">feat:</span>learn the other side of the request</div>
+      <div class="where"><span>2025 – now</span><span class="chip">C# · ASP.NET Core</span><span class="chip">SQL Server</span><span class="chip">Redis · JWT · Stripe</span></div>
+      <div class="body">
+        <ul>
+          <li>REST APIs built and documented with Swagger, then deployed live instead of left in a folder.</li>
+          <li>Authentication, caching and payments handled end to end: JWT, Redis, Stripe.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="commit">
+      <div class="msg"><span class="type">feat:</span>six projects, all of them live</div>
+      <div class="where"><span>Setra · Rayaa 360 · Green Sharm · Menu · E.Commerce · Gym</span></div>
+      <div class="body">
+        <p style="margin:0">Bilingual storefront, healthcare platform, GIS dashboard, two APIs and an admin system, each one deployed, not screenshotted. See <a href="#files">files changed</a>.</p>
+      </div>
+    </li>
+    <li class="commit pending">
+      <div class="msg"><span class="type">chore:</span>waiting on review</div>
+      <div class="where"><span>now</span><span class="chip">1 approval needed</span></div>
+      <div class="body">
+        <p style="margin:0">Looking for a full-stack or frontend role where the frontend is taken seriously and the backend is fair game. Cairo, remote, or willing to relocate.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section id="diff" aria-labelledby="diff-h">
+  <div class="sec-head"><h2 id="diff-h">Diff</h2><span class="count">what changed</span></div>
+  <div class="diffwrap">
+    <div class="diff">
+      <div class="filebar"><span>career.md · 2019 → 2023</span><span class="stat"><span class="add mono">+3</span><span class="del mono">−2</span></span></div>
+      <pre><span class="ln del"><span class="sign">−</span>"I want to build software"</span><span class="ln del"><span class="sign">−</span>no idea what a merge conflict was</span><span class="ln add"><span class="sign">+</span>B.Sc. Computer Science, Sohag University, Very Good</span><span class="ln add"><span class="sign">+</span>graduation project: RFID attendance system (Arduino), Excellent</span><span class="ln add"><span class="sign">+</span>the fundamentals I still lean on: data structures, OOP, databases</span></pre>
+    </div>
+    <div class="diff">
+      <div class="filebar"><span>career.md · Nov 2023 → Apr 2024</span><span class="stat"><span class="add mono">+3</span><span class="del mono">−1</span></span></div>
+      <pre><span class="ln del"><span class="sign">−</span>could write code, couldn't finish a product</span><span class="ln add"><span class="sign">+</span>ITI track: frontend and cross-platform mobile development</span><span class="ln add"><span class="sign">+</span>components, layout systems, Git as a daily habit</span><span class="ln add"><span class="sign">+</span>Figma-to-code: reading a design instead of guessing it</span></pre>
+    </div>
+    <div class="diff">
+      <div class="filebar"><span>career.md · Jul 2024 → present</span><span class="stat"><span class="add mono">+4</span><span class="del mono">−2</span></span></div>
+      <pre><span class="ln del"><span class="sign">−</span>components built for one screen, then copied</span><span class="ln del"><span class="sign">−</span>pages that looked right and felt wrong on a phone</span><span class="ln add"><span class="sign">+</span>reusable React / Next.js components with Tailwind CSS and Material UI</span><span class="ln add"><span class="sign">+</span>live geospatial dashboards: Mapbox, Leaflet, real data</span><span class="ln add"><span class="sign">+</span>reviews, bug fixing and performance tuning as part of the job</span><span class="ln add"><span class="sign">+</span>Arabic and English interfaces that both look intentional</span></pre>
+    </div>
+    <div class="diff">
+      <div class="filebar"><span>career.md · backend</span><span class="stat"><span class="add mono">+4</span><span class="del mono">−1</span></span></div>
+      <pre><span class="ln del"><span class="sign">−</span>"the backend is someone else's problem"</span><span class="ln add"><span class="sign">+</span>ASP.NET Core Web API and MVC: C#, Entity Framework Core</span><span class="ln add"><span class="sign">+</span>SQL Server schemas, queries and paging that hold up</span><span class="ln add"><span class="sign">+</span>JWT auth, Redis caching, Stripe payments</span><span class="ln add"><span class="sign">+</span>Swagger-documented and deployed, not just written</span></pre>
+    </div>
+  </div>
+</section>
+<section id="files" aria-labelledby="files-h">
+  <div class="sec-head"><h2 id="files-h">Files changed</h2><span class="count">7</span><span class="dim mono" style="margin-left:auto;font-size:.74rem">all of them deployed</span></div>
+  <div class="files">
+    <div class="filehead"><span>7 files</span><span class="mono" style="margin-left:auto">tap a file to read it</span></div>
+
+    <details open>
+      <summary><span class="caret">›</span><span class="fname">setra-store.tsx</span><span class="chip">Next.js</span><span class="chip">Supabase</span><span class="fstat">modified</span></summary>
+      <div class="fbody">
+        <p>Bilingual (Arabic / English) storefront: catalog, search, wishlist, cart, checkout, coupons, order tracking, reviews, authentication and an admin dashboard. Every screen works in both directions, not just both languages.</p>
+        <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS</span><span class="chip">shadcn/ui</span><span class="chip">next-intl</span><span class="chip">Recharts</span></div>
+        <a class="live" href="https://setrastore.vercel.app/en" rel="noopener">setrastore.vercel.app</a>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="caret">›</span><span class="fname">rayaa-360.tsx</span><span class="chip">Next.js</span><span class="chip">i18n</span><span class="fstat">modified</span></summary>
+      <div class="fbody">
+        <p>Patient-to-provider healthcare platform. My part was the frontend: clean, maintainable, internationalised Arabic / English code that other people could pick up without a handover call.</p>
+        <div class="chips"><span class="chip">TypeScript</span><span class="chip">next-intl</span><span class="chip">Tailwind CSS</span><span class="chip">shadcn/ui</span><span class="chip">Framer Motion</span><span class="chip">Zod</span></div>
+        <a class="live" href="https://rayaa360.cloud/en" rel="noopener">rayaa360.cloud</a>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="caret">›</span><span class="fname">green-sharm-dashboard.tsx</span><span class="chip">React</span><span class="chip">charts</span><span class="fstat">modified</span></summary>
+      <div class="fbody">
+        <p>GIS dashboard covering energy, water, waste, transport and tourism indicators, with dynamic charts and filters. The kind of screen where the data has to stay readable when the numbers are ugly.</p>
+        <div class="chips"><span class="chip">React.js</span><span class="chip">Tailwind CSS</span><span class="chip">Recharts</span><span class="chip">Lottie</span><span class="chip">React Router</span></div>
+        <a class="live" href="https://greensharmdashboard.vercel.app" rel="noopener">greensharmdashboard.vercel.app</a>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="caret">›</span><span class="fname">Menu.Web/Program.cs</span><span class="chip">ASP.NET Core</span><span class="fstat">modified</span></summary>
+      <div class="fbody">
+        <p>Restaurant ordering backend: REST API with JWT authentication, Redis caching and Stripe payments, documented with Swagger and running live.</p>
+        <div class="chips"><span class="chip">C#</span><span class="chip">ASP.NET Core Web API</span><span class="chip">SQL Server</span><span class="chip">Redis</span><span class="chip">JWT</span><span class="chip">Stripe</span></div>
+        <a class="live" href="https://restaurantmenuapi.runasp.net/swagger" rel="noopener">restaurantmenuapi.runasp.net/swagger</a>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="caret">›</span><span class="fname">E.Commerce/Program.cs</span><span class="chip">EF Core</span><span class="fstat">modified</span></summary>
+      <div class="fbody">
+        <p>Catalog API with search, filtering, sorting and paging, on a layered architecture. Swagger-documented and deployed.</p>
+        <div class="chips"><span class="chip">C#</span><span class="chip">ASP.NET Core</span><span class="chip">Entity Framework Core</span><span class="chip">SQL Server</span></div>
+        <a class="live" href="https://mahmoud-ecommerce-api.runasp.net/swagger" rel="noopener">mahmoud-ecommerce-api.runasp.net/swagger</a>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="caret">›</span><span class="fname">GymManagementSystem/</span><span class="chip">ASP.NET MVC</span><span class="fstat">modified</span></summary>
+      <div class="fbody">
+        <p>Admin application for a gym: members, trainers, plans and sessions. Deployed live with a demo login, because a screenshot proves nothing.</p>
+        <div class="chips"><span class="chip">C#</span><span class="chip">ASP.NET MVC</span><span class="chip">SQL Server</span></div>
+        <a class="live" href="https://gymmanagementsystemmvc.runasp.net" rel="noopener">gymmanagementsystemmvc.runasp.net</a>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="caret">›</span><span class="fname">gezira-club.tsx</span><span class="chip">contributor</span><span class="fstat">modified</span></summary>
+      <div class="fbody">
+        <p>Al Gezira Sports Club website, frontend contributor. Fixed bugs and UI issues; several pull requests merged into the team's private repository. Not the flashiest line on this page, but it's the one where someone else reviewed my code and hit merge.</p>
+        <div class="chips"><span class="chip">React</span><span class="chip">pulls merged</span></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="review" aria-labelledby="review-h">
+  <div class="sec-head"><h2 id="review-h">Review</h2><span class="count">2 comments</span></div>
+  <div class="card" style="padding:4px 16px">
+    <div class="thread">
+      <div class="avatar">RV</div>
+      <div class="bubble">
+        <div class="who"><span class="name">reviewer</span><span>commented on</span><code>setra-store.tsx</code><span class="dim">2 days ago</span></div>
+        <p class="text">Bilingual from the start is unusual. Did you actually build RTL, or did you just flip the layout with a CSS trick?</p>
+        <div class="reply">
+          <div class="who"><span class="name" style="color:#7ee2a0">Mahmoud</span><span class="dim">replied</span></div>
+          <p class="text">Real RTL: <code>next-intl</code> with per-locale routing, and layouts that are checked in both directions before I call a page done. Flipping a direction on a finished page is how you end up with a sidebar on the wrong side and a broken chart. I'd rather build it twice than patch it.</p>
+        </div>
+      </div>
+    </div>
+    <div class="thread">
+      <div class="avatar">RV</div>
+      <div class="bubble">
+        <div class="who"><span class="name">reviewer</span><span>commented on</span><code>career.md</code><span class="dim">2 days ago</span></div>
+        <p class="text">Your CV says 2+ years. The backend section says under a year. Which is it?</p>
+        <div class="reply">
+          <div class="who"><span class="name" style="color:#7ee2a0">Mahmoud</span><span class="dim">replied</span></div>
+          <p class="text">Both, and I'd rather say it here than have you find out in week two. Two years of production frontend at Edge-Pro. ASP.NET Core is under a year. The two APIs and the MVC app on this page are how I'm closing that gap. If the role needs a senior backend developer today, I'm not that yet. If it needs someone who can own a Next.js app and grow into the API, that's exactly what I've been doing.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tests" aria-labelledby="tests-h">
+  <div class="sec-head"><h2 id="tests-h">Checks</h2><span class="count">CI</span></div>
+  <div class="card tests">
+    <div class="bar">
+      <h3>All checks</h3>
+      <span class="mono">npm test</span>
+      <button class="btn" id="runTests" type="button" style="margin-left:auto">Run tests</button>
+    </div>
+    <pre id="testOut" aria-live="polite"></pre>
+  </div>
+</section>
+
+<section id="honest" aria-labelledby="honest-h">
+  <div class="card honest">
+    <h2 id="honest-h">What I'm not good at yet</h2>
+    <p class="lede">A pull request that hides its failures isn't a pull request.</p>
+    <ul>
+      <li><span class="mark">!</span><span><b>ASP.NET Core, honestly: under a year.</b> I can build, secure and deploy an API (the two on this page run live), but I'm still slower than I want to be in a large C# codebase, and I know it.</span></li>
+      <li><span class="mark">!</span><span><b>Speaking English under pressure.</b> I read and write it all day and my level is B2.1, but a fast conversation still costs me a beat, and I'd rather tell you than have you notice on a call.</span></li>
+      <li><span class="mark">!</span><span><b>Automated tests.</b> I've shipped work that was reviewed and manually checked, without a real suite behind it. Jest and xUnit are the next thing I'm fixing, not a line on a skills list.</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="approve">
+  <p><strong>This is the whole review.</strong> Six commits, seven files, two comments, one honest list of gaps. If it reads like someone you'd want on the team, the merge button works.</p>
+  <a class="btn primary big" id="approveBtn" href="mailto:MahmoudHosni0007@gmail.com?subject=PR%20%231%20%E2%80%94%20approved&amp;body=Hi%20Mahmoud%2C%0D%0A%0D%0AI%20read%20PR%20%231.%20Let%27s%20talk.%0D%0A">Approve &amp; merge</a>
+  <div class="alt">
+    <a href="mailto:MahmoudHosni0007@gmail.com">MahmoudHosni0007@gmail.com</a>
+    <a href="tel:+201062508909">+20 106 250 8909</a>
+    <a href="https://linkedin.com/in/mahmoudhosni2000" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/MahmoudHosni2000" rel="noopener">GitHub</a>
+  </div>
+</footer>
+
+<p class="foot-note">Cairo, Egypt · open to relocation and remote · built by hand, no template</p>
+</div>
+
+<div id="boot" aria-hidden="true">
+  <pre id="bootLog"></pre>
+</div>
+
+<div id="palette" role="dialog" aria-modal="true" aria-label="Jump to section">
+  <div class="box">
+    <input id="paletteInput" type="text" placeholder="Jump to…" autocomplete="off" spellcheck="false" aria-controls="paletteList">
+    <ul id="paletteList" role="listbox"></ul>
+    <div class="hint">↑↓ to move · ↵ to open · esc to close</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- console note ---------- */
+  console.log("%cYou opened the console. That's a good sign.","font:600 14px ui-monospace,monospace;color:#3fb950");
+  console.log("%cMahmoud Hosny · Full-Stack Developer (React / Next.js + ASP.NET Core)","font:12px ui-monospace,monospace;color:#9198a1");
+  console.log("%cMahmoudHosni0007@gmail.com · github.com/MahmoudHosni2000","font:12px ui-monospace,monospace;color:#58a6ff");
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- boot sequence ---------- */
+  var boot = document.getElementById("boot");
+  var log = document.getElementById("bootLog");
+  var booted = false;
+  function endBoot(){
+    if (booted) return; booted = true;
+    boot.classList.add("done");
+    try { sessionStorage.setItem("pr1-boot","1"); } catch(e){}
+    setTimeout(function(){ boot.remove(); }, 320);
+  }
+  function skipBoot(){ endBoot(); }
+  boot.addEventListener("click", skipBoot);
+  window.addEventListener("keydown", function(e){
+    if (!booted && boot && boot.parentNode) { e.preventDefault(); skipBoot(); }
+  }, true);
+
+  var seen = false;
+  try { seen = sessionStorage.getItem("pr1-boot") === "1"; } catch(e){}
+
+  if (reduce || seen) { boot.remove(); }
+  else {
+    var steps = [
+      {t:"$ ", c:"npm run hire-me", type:true},
+      {t:"> portfolio@1.0.0 hire-me", d:120},
+      {t:"> resolving candidate… mahmoud-hosny@2y", d:120},
+      {t:"> build react next.js typescript ██████████ 100%", d:180},
+      {t:"> build c# asp.net-core sqlserver ██████████ 100%", d:180},
+      {t:"> review: 6 commits · 7 files · mergeable ✓", d:160},
+      {t:"> opening pull request #1", d:140}
+    ];
+    var i = 0, typed = 0;
+    function next(){
+      if (booted) return;
+      if (i >= steps.length) { setTimeout(endBoot, 220); return; }
+      var s = steps[i];
+      if (s.type) {
+        var line = document.createElement("div");
+        line.className = "b-line";
+        line.textContent = s.t;
+        log.appendChild(line);
+        var cursor = document.createElement("span");
+        cursor.className = "b-cursor";
+        line.appendChild(cursor);
+        (function(str, el, cur){
+          var n = 0;
+          (function tick(){
+            if (booted) return;
+            n++; el.textContent = str.slice(0, n); el.appendChild(cur);
+            if (n < str.length) setTimeout(tick, 18);
+            else { i++; setTimeout(next, 140); }
+          })();
+        })(s.c, line, cursor);
+      } else {
+        var d = document.createElement("div");
+        d.className = "b-line b-dim";
+        d.textContent = s.t;
+        log.appendChild(d);
+        i++;
+        setTimeout(next, s.d || 100);
+      }
+    }
+    next();
+    setTimeout(endBoot, 2200); /* hard cap: never hold the page longer than this */
+  }
+
+  /* ---------- tabs highlight ---------- */
+  var links = [].slice.call(document.querySelectorAll("#tabs a"));
+  var targets = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var idx = targets.indexOf(en.target);
+        links.forEach(function(l, j){ l.classList.toggle("on", j === idx); });
+      });
+    }, {rootMargin:"-45% 0px -50% 0px"});
+    targets.forEach(function(t){ if (t) io.observe(t); });
+  }
+
+  /* ---------- command palette ---------- */
+  var palette = document.getElementById("palette");
+  var input = document.getElementById("paletteInput");
+  var list = document.getElementById("paletteList");
+  var items = [
+    {label:"Commits: where I've been", k:"#commits", href:"#commits"},
+    {label:"Diff: what changed", k:"#diff", href:"#diff"},
+    {label:"Files changed: the projects", k:"#files", href:"#files"},
+    {label:"Review: the two comments", k:"#review", href:"#review"},
+    {label:"Run the checks", k:"CI", act:"tests"},
+    {label:"What I'm not good at yet", k:"honest", href:"#honest"},
+    {label:"Approve & merge (email)", k:"mail", href:"mailto:MahmoudHosni0007@gmail.com?subject=PR%20%231%20%E2%80%94%20approved&body=Hi%20Mahmoud%2C%0D%0A%0D%0AI%20read%20PR%20%231.%20Let%27s%20talk.%0D%0A"},
+    {label:"Copy email address", k:"copy", act:"copy"},
+    {label:"GitHub profile", k:"gh", href:"https://github.com/MahmoudHosni2000"},
+    {label:"LinkedIn", k:"in", href:"https://linkedin.com/in/mahmoudhosni2000"}
+  ];
+  var shown = items.slice(), cursor = 0;
+
+  function render(){
+    list.innerHTML = "";
+    shown.forEach(function(it, i){
+      var li = document.createElement("li");
+      li.setAttribute("role","option");
+      li.setAttribute("aria-selected", i === cursor ? "true" : "false");
+      li.innerHTML = "<span>" + it.label + "</span><span class='k'>" + it.k + "</span>";
+      li.addEventListener("click", function(){ run(it); });
+      list.appendChild(li);
+    });
+  }
+  function run(it){
+    closePalette();
+    if (it.href) { window.location.href = it.href; return; }
+    if (it.act === "tests") { document.getElementById("runTests").click(); document.getElementById("tests").scrollIntoView({behavior:"smooth"}); }
+    if (it.act === "copy") { copyEmail(); }
+  }
+  function openPalette(){
+    palette.classList.add("open");
+    input.value = ""; shown = items.slice(); cursor = 0; render();
+    setTimeout(function(){ input.focus(); }, 10);
+  }
+  function closePalette(){ palette.classList.remove("open"); }
+  function copyEmail(){
+    var email = "MahmoudHosni0007@gmail.com";
+    if (navigator.clipboard) navigator.clipboard.writeText(email).catch(function(){});
+  }
+  document.getElementById("paletteBtn").addEventListener("click", openPalette);
+  palette.addEventListener("click", function(e){ if (e.target === palette) closePalette(); });
+  input.addEventListener("input", function(){
+    var q = input.value.toLowerCase().trim();
+    shown = items.filter(function(it){ return it.label.toLowerCase().indexOf(q) > -1; });
+    cursor = 0; render();
+  });
+  document.addEventListener("keydown", function(e){
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openPalette(); return; }
+    if (!palette.classList.contains("open")) return;
+    if (e.key === "Escape") { closePalette(); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); cursor = Math.min(cursor + 1, shown.length - 1); render(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); cursor = Math.max(cursor - 1, 0); render(); }
+    else if (e.key === "Enter") { e.preventDefault(); if (shown[cursor]) run(shown[cursor]); }
+  });
+
+  /* ---------- run tests ---------- */
+  var out = document.getElementById("testOut");
+  var runBtn = document.getElementById("runTests");
+  var lines = [
+    ["pass","utils/locale.spec.ts","RTL layout flips, no sidebar on the wrong side"],
+    ["pass","cart/checkout.spec.ts","coupon, order, tracking"],
+    ["pass","api/jwt.spec.cs","token issued, refreshed, rejected when stale"],
+    ["pass","api/redis.spec.cs","catalog cache hit"],
+    ["pass","api/stripe.spec.cs","payment intent created"],
+    ["pass","charts/recharts.spec.ts","tooltip readable at 360px"],
+    ["pass","maps/leaflet.spec.ts","markers cluster, popups don't clip"],
+    ["pass","ui/shadcn.spec.ts","focus stays inside the dialog"],
+    ["pass","forms/zod.spec.ts","invalid input refused before the request"],
+    ["pass","i18n/next-intl.spec.ts","/en and /ar both resolve"],
+    ["pass","mvc/session.spec.cs","demo login works"],
+    ["pass","perf/budget.spec.ts","no layout shift on first paint"]
+  ];
+  var running = false;
+  runBtn.addEventListener("click", function(){
+    if (running) return; running = true;
+    runBtn.disabled = true; runBtn.textContent = "Running…";
+    out.innerHTML = '<span class="dim">$ npm test -- --quiet</span>';
+    var i = 0;
+    function step(){
+      if (i >= lines.length) {
+        var sum = document.createElement("div");
+        sum.className = "sum";
+        sum.textContent = "12 passed, 0 failed (1.4s)";
+        out.appendChild(sum);
+        runBtn.textContent = "Run again"; runBtn.disabled = false; running = false;
+        return;
+      }
+      var l = lines[i];
+      var row = document.createElement("div");
+      row.innerHTML = '<span class="ok">✓</span> ' + l[1] + ' <span class="dim">· ' + l[2] + '</span>';
+      out.appendChild(row);
+      out.scrollTop = out.scrollHeight;
+      i++;
+      setTimeout(step, reduce ? 0 : 85);
+    }
+    step();
+  });
+
+  /* ---------- merge animation ---------- */
+  [document.getElementById("approveBtn")].concat([].slice.call(document.querySelectorAll("footer .alt a"))).forEach(function(el){
+    if (!el) return;
+  });
+  var approve = document.getElementById("approveBtn");
+  approve.addEventListener("click", function(){
+    if (approve.dataset.merging) return;
+    approve.dataset.merging = "1";
+    var label = approve.textContent;
+    approve.style.transition = "background .2s ease, border-color .2s ease";
+    approve.textContent = "Merging…";
+    setTimeout(function(){
+      approve.textContent = "Merged ✓";
+      approve.style.background = "#8957e5";
+      approve.style.borderColor = "#a371f7";
+      approve.style.color = "#fff";
+      setTimeout(function(){
+        approve.textContent = label;
+        approve.style.background = "";
+        approve.style.borderColor = "";
+        delete approve.dataset.merging;
+      }, 2600);
+    }, 700);
+  });
+})();
+</script>
+</body>
+</html>
